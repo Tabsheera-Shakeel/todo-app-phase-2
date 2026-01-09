@@ -5,8 +5,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:password@localhost/todo_db")
+# Use SQLite for development to avoid connection issues
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./todo.db")
 
+# Add connect_args={"check_same_thread": False} for SQLite
 engine = create_engine(DATABASE_URL, echo=True)
 
 def get_session() -> Generator[Session, None, None]:

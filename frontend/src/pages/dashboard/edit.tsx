@@ -61,7 +61,7 @@ const EditTaskPage: React.FC = () => {
         return;
       }
 
-      const response = await apiService.getTodo(taskId);
+      const response: any = await apiService.getTodo(taskId);
       setTodo(response);
       setTitle(response.title);
       setDescription(response.description || '');

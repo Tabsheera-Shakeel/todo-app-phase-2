@@ -82,7 +82,7 @@ class ApiService {
   }
 
   async signin(email: string, password: string) {
-    const response = await this.request('/auth/signin', {
+    const response: any = await this.request('/auth/signin', {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     });
@@ -97,29 +97,29 @@ class ApiService {
 
   // Todo methods
   async getTodos() {
-    return this.request('/todos');
+    return this.request('/todos/');
   }
 
   async getTodo(id: string) {
-    return this.request(`/todos/${id}`);
+    return this.request(`/todos/${id}/`);
   }
 
   async createTodo(title: string, description?: string) {
-    return this.request('/todos', {
+    return this.request('/todos/', {
       method: 'POST',
       body: JSON.stringify({ title, description }),
     });
   }
 
   async updateTodo(id: string, title?: string, description?: string, completed?: boolean) {
-    return this.request(`/todos/${id}`, {
+    return this.request(`/todos/${id}/`, {
       method: 'PUT',
       body: JSON.stringify({ title, description, completed }),
     });
   }
 
   async deleteTodo(id: string) {
-    return this.request(`/todos/${id}`, {
+    return this.request(`/todos/${id}/`, {
       method: 'DELETE',
     });
   }

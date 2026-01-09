@@ -23,7 +23,7 @@ const DashboardPage: React.FC = () => {
   const fetchTodos = async () => {
     try {
       setLoadingTodos(true);
-      const response = await apiService.getTodos();
+      const response: any = await apiService.getTodos();
       setTodos(response);
     } catch (error) {
       console.error('Failed to fetch todos:', error);
